@@ -2,7 +2,7 @@ The **TypeScript ESLint** has a considerable number of open issues covering vari
 
 Currently, there are 404 **open** issues and 3,861 **closed** issues.
 
-Additionally, the official **TypeScript ESLint** website provides guidelines for managing GitHub issues effectively within the ESLint project. These guidelines aim to ensure clarity and foster engagement among contributors.
+Additionally, the official **TypeScript ESLint** website provides guidelines for managing GitHub issues effectively within the **TypeScript ESLint** project. These guidelines aim to ensure clarity and foster engagement among contributors.
 
 More information and guidelines on issue management can be found on the official TypeScript ESLint website: [typescript-eslint-issues](https://typescript-eslint.io/maintenance/issues/).
 
