@@ -1,3 +1,7 @@
-The **typescript-eslint** project exists to enable ESLint to work seamlessly with TypeScript code. Since ESLint's default JavaScript parser cannot understand TypeScript syntax, typescript-eslint bridges this gap by allowing ESLint to parse TypeScript code.
+The **typescript-eslint** project exists to enable **ESLint** to work seamlessly with **TypeScript** code. Since **ESLint'S** default **JavaScript** parser cannot understand TypeScript syntax, typescript-eslint bridges this gap by allowing **ESLint** to parse **TypeScript** code.
 
-In summary, ESLint and TypeScript are complementary tools that together enable developers to write cleaner, more maintainable JavaScript and TypeScript code. The **typescript-eslint** project facilitates this synergy by integrating ESLint with TypeScript and providing specialized linting capabilities tailored to TypeScript projects.
+The typescript-eslint:
+
+* Allows ESLint to parse TypeScript syntax
+* Creates a set of tools for ESLint rules to be able to use TypeScript's type information
+* Provides a large list of lint rules that are specific to TypeScript and/or use that type information
