@@ -1,5 +1,3 @@
-# TypeScript ESLint
-
 ## Description:
 
 TypeScript ESLint is a tool, introduced in 2020 by the TypeScript team at Microsoft, that facilitates the seamless integration of ESLint, a popular static code analysis tool for identifying problematic patterns found in JavaScript code, with TypeScript, a statically typed superset of JavaScript. 
