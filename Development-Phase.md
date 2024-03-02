@@ -8,4 +8,4 @@ Currently, the last release is [v7.1.0 - latest](https://github.com/typescript-e
 The project is currently in active **maintenance**, characterized by a release process that occurs automatically from the latest commit on the main branch through GitHub Actions. Despite the absence of a predefined schedule for major releases, the project demonstrates a proactive approach to maintaining code quality and stability while prioritizing forward progression by refraining from back-porting releases to previously published version.
 
 
-More information about the release process in: (typescript-eslint relases page)[https://typescript-eslint.io/users/releases]
+More information about the release process in: [typescript-eslint relases page](https://typescript-eslint.io/users/releases)
