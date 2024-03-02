@@ -1,0 +1,1 @@
+TypeScript ESLint plays a very important role in TypeScript development workflows since it helps developers catch errors, enforce coding styles, and maintain code quality.
