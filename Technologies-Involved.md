@@ -17,3 +17,8 @@ Based on the `package.json` file, the `typescript-eslint` project seems to utili
 8. **Babel**: Babel is utilized for transpilation.
 
 These technologies collectively are mainly used for linting, formatting, testing, managing monorepos, spellchecking, and other development-related tasks within the `typescript-eslint` project.
+
+More info: [depency graph](https://github.com/typescript-eslint/typescript-eslint/network/dependencies)
+
+![image](https://github.com/up201304504/typescript-eslint/assets/145560260/9d4236f3-da43-4464-a22d-4c7141aaf3dc)
+
