@@ -7,3 +7,5 @@ The issue can be found [here](https://github.com/typescript-eslint/typescript-es
 ## Changes to the source code files
 
 ## Submit the Fix
+
+A pull request was submitted on the project's Github and can be found [here](https://github.com/typescript-eslint/typescript-eslint/pull/8760).
