@@ -2,23 +2,21 @@
 
 The issue can be found [here](https://github.com/typescript-eslint/typescript-eslint/issues/4602). The current implementation of the sorting rule 'sort-type-constituents' lacks consistency with other sorting-related rules. To address this, a new feature is requested which introduces an additional option for case sensitive sorting. This new option aims to enhance the logic and usability of the sorting process, particularly in scenarios involving values composed of several words or case-sensitive languages like TypeScript.
 
-.eslintrc.cjs: `{ "rules": {"@typescript-eslint/sort-type-constituents": "error"} }`
-
-![rule_old](https://github.com/up201304504/typescript-eslint/assets/145563295/38c6fb27-260b-45b7-a913-d6dcb91c1777)
-
-
 Considering the code:
 `type T = "DeleteForever" | "DeletedAt";`
 
 The expected result would be the same:
 `type T = "DeleteForever" | "DeletedAt";`
 
-However, in the current implementation, types are sorted case-insensitively and the result is:
+However, in the current implementation, types are sorted alphabetically and case-insensitively and the result is:
 `type T = "DeletedAt" | "DeleteForever";`
-
 
 ![result_error](https://github.com/up201304504/typescript-eslint/assets/145563295/2f2fb543-9149-4e48-9f92-0b6279bae012)
 ![result_error_fix](https://github.com/up201304504/typescript-eslint/assets/145563295/85387adb-c751-4ec8-9eb4-5400ee7614cf)
+
+.eslintrc.cjs: `{ "rules": {"@typescript-eslint/sort-type-constituents": "error"} }`
+
+![rule_old](https://github.com/up201304504/typescript-eslint/assets/145563295/38c6fb27-260b-45b7-a913-d6dcb91c1777)
 
 
 
