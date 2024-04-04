@@ -4,6 +4,7 @@ The issue can be found [here](https://github.com/typescript-eslint/typescript-es
 
 .eslintrc.cjs: `{ "rules": {"@typescript-eslint/sort-type-constituents": "error"} }`
 
+![rule_old](https://github.com/up201304504/typescript-eslint/assets/145563295/38c6fb27-260b-45b7-a913-d6dcb91c1777)
 
 
 Considering the code:
@@ -16,9 +17,23 @@ However, in the current implementation, types are sorted case-insensitively and 
 `type T = "DeletedAt" | "DeleteForever";`
 
 
+![result_error](https://github.com/up201304504/typescript-eslint/assets/145563295/2f2fb543-9149-4e48-9f92-0b6279bae012)
+![result_error_fix](https://github.com/up201304504/typescript-eslint/assets/145563295/85387adb-c751-4ec8-9eb4-5400ee7614cf)
+
+
+
 ## Design of the Fix
 
 .eslintrc.cjs: `{ "rules": { "@typescript-eslint/sort-type-constituents": [ "error", { "caseSensitiveSorting": true } ] } }`
+![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/aa70c407-d169-45c1-a911-940e4ba2e970)
+
+
+This is what the result should look like:
+![result_ok](https://github.com/up201304504/typescript-eslint/assets/145563295/663e843c-d11b-48b9-b692-6085984896c9)
+
+
+
+
 
 ## Changes to the source code files
 
