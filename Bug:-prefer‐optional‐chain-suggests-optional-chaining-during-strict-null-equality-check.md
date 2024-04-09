@@ -14,8 +14,6 @@ An expression is considered unused when **has no side effects**, meaning it **do
 
 **Decription of the bug reported**
 
--> The bug involves cases of false negatives, failing to identify expressions as unused.
-
 Considering the following repro-code that was tested using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) 
 
 ```
@@ -27,7 +25,7 @@ foo as any; // no error (false positive)
 foo!;  // no error (false positive)
 ```
 
-The expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
+The expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects, however an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
 
 * TSAsExpression
 * TSNonNullExpression
