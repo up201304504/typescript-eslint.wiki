@@ -14,7 +14,7 @@ An expression is considered unused when **has no side effects**, meaning it **do
 
 **Decription of the bug reported**
 
-The bug involves cases of false negatives, failing to identify expressions as unused. 
+-> The bug involves cases of false negatives, failing to identify expressions as unused.
 
 Considering the following repro-code that was tested using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) 
 
