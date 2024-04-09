@@ -33,15 +33,16 @@ function getData(): Data | null {
 }
 ```
 
-The following error is triggered with the auto-fix feature enabled:
+The following error is triggered and the auto-fix feature is enabled:
 
 ![playgroung-code](https://github.com/up201304504/typescript-eslint/assets/145560260/35a1556e-6a54-4bdd-96e6-c8dbed52f405)
 
-The problem arises because the rule suggests using optional chaining (?.) as a preference over traditional null checks (&&) during strictly null equalities. The previous logic involves checking both the truthiness of an object and the non-nullness of a property simultaneously. However, the auto-fix feature provided by ESLint automatically applies the optional chaining fix, which introduces a bug as observed in the following screen-shot:
+However, when applying the the auto-fix feature provided by ESLint automatically, it introduces a bug as observed in the following screen-shot:
 
 ![auto-fix](https://github.com/up201304504/typescript-eslint/assets/145560260/656761b8-ac8c-419e-b7ed-6eed8a9d137e)
 
-This happens because in case `data` is `null` or `undefined`, the expression `data?.value` will evaluate to `undefined`, and trying to access `data.value` will throw an error.
+The problem arises because the rule suggests using optional chaining (?.) as a preference over traditional null checks (&&) during strictly null equalities. The previous logic involves checking both the truthiness of an object and the non-nullness of a property simultaneously. 
+In other words, it happens because in case `data` is `null` or `undefined`, the expression `data?.value` will evaluate to `undefined`, and trying to access `data.value` will throw an error.
 
 # Changes to source code files
 
