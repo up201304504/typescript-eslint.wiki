@@ -31,7 +31,7 @@ The expressions `foo as any, <any>foo, and foo!`  are not being used in the prev
 * TSNonNullExpression
 * TSTypeAssertion
 
-ESLint does not report them as unused expressions, which is the bug reported in issue. This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript wouldn't need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
+This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript wouldn't need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
 
 # Changes to source code files
 
