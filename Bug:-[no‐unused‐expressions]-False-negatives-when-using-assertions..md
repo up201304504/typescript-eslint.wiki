@@ -1,6 +1,6 @@
 # Issue Description and Requirements
 
-The issue is related to a bug that involves false negatives occurring when using assertions with TypeScript's ESLint [no-unused-expressions(https://typescript-eslint.io/rules/no-unused-expressions/) rule. The issue details can be found [here - #8654](https://github.com/typescript-eslint/typescript-eslint/issues/8654). 
+The issue is related to a bug that involves false negatives occurring when using assertions with TypeScript's ESLint [no-unused-expressions](https://typescript-eslint.io/rules/no-unused-expressions/) rule. The issue details can be found [here - #8654](https://github.com/typescript-eslint/typescript-eslint/issues/8654). 
 
 **How the rule works?**
  
