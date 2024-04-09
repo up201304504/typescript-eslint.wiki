@@ -27,13 +27,13 @@ foo as any; // no error (false positive)
 foo!;  // no error (false positive)
 ```
 
-The problem arises when using assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
+The expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
 
 * TSAsExpression
 * TSNonNullExpression
 * TSTypeAssertion
 
-The expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, ESLint does not report them as unused expressions, which is the bug reported in issue. This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript wouldn't need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
+ESLint does not report them as unused expressions, which is the bug reported in issue. This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript wouldn't need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
 
 # Changes to source code files
 
