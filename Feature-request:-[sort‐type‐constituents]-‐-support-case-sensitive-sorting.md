@@ -26,6 +26,8 @@ The [sort-type-constituents](https://typescript-eslint.io/rules/sort-type-consti
 
 ## Design of the Fix
 
+**The new rule option**
+
 .eslintrc.cjs: `{ "rules": { "@typescript-eslint/sort-type-constituents": [ "error", { "caseSensitiveSorting": true } ] } }`
 ![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/aa70c407-d169-45c1-a911-940e4ba2e970)
 
