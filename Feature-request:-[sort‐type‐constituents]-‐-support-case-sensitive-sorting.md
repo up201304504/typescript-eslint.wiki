@@ -18,21 +18,22 @@ However, in the current implementation, types are sorted alphabetically and case
 
 The [sort-type-constituents](https://typescript-eslint.io/rules/sort-type-constituents) rule enforce constituents of a type union/intersection to be sorted alphabetically. This rule reports on any types that aren't sorted alphabetically, sorting case-insensitively and treating numbers like a human would, falling back to character code sorting in case of ties.
 
-.eslintrc.cjs: `{ "rules": {"@typescript-eslint/sort-type-constituents": "error"} }`
-
 ![rule_old](https://github.com/up201304504/typescript-eslint/assets/145563295/38c6fb27-260b-45b7-a913-d6dcb91c1777)
 
+.eslintrc.cjs: `{ "rules": {"@typescript-eslint/sort-type-constituents": "error"} }`
 
 
 ## Design of the Fix
 
 **The new rule option**
 
-.eslintrc.cjs: `{ "rules": { "@typescript-eslint/sort-type-constituents": [ "error", { "caseSensitiveSorting": true } ] } }`
+Introducing a new `caseSensitiveSorting` option offers the best solution to this issue, as it enables users to select between sorting case sensitively or case insensitively. The option should be set as false by default to comply with the original implementation. The user should be able to set this option to true, as it shows the following image:
+
 ![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/aa70c407-d169-45c1-a911-940e4ba2e970)
 
+.eslintrc.cjs: `{ "rules": { "@typescript-eslint/sort-type-constituents": [ "error", { "caseSensitiveSorting": true } ] } }`
 
-This is what the result should look like:
+Considering the example described on the issue, the final result, after the implementation of the new option, should look like the following image:
 ![result_ok](https://github.com/up201304504/typescript-eslint/assets/145563295/663e843c-d11b-48b9-b692-6085984896c9)
 
 
