@@ -54,10 +54,15 @@ tests:
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/76bf7848-46ce-4d0a-9434-c0443c23fcf3)
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/e464fe08-6621-4860-ae20-e6b3d1ecba6f)
 
-doc:
+Finnably, since it is mandatory to update the documentation to be able to raise a PR, the following files were updated:
+
+sort-type-constituents.shot
+
+![image](https://github.com/up201304504/typescript-eslint/assets/145563295/c9e72ac2-b0bc-4dbb-9794-355c0498abef)
+
+sort-type-constituents.mdx
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/93be660c-cffd-4a56-9bdc-41a377f33855)
-![image](https://github.com/up201304504/typescript-eslint/assets/145563295/c9e72ac2-b0bc-4dbb-9794-355c0498abef)
 
 ## Submit the Fix
 
