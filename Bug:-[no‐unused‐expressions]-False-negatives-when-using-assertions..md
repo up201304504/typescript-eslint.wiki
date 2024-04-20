@@ -25,7 +25,22 @@ foo as any; // no error (false positive)
 foo!;  // no error (false positive)
 ```
 
-As observed, the expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
+As observed, the expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
+
+* TSAsExpression
+* TSNonNullExpression
+* TSTypeAssertion
+
+```
+declare const foo: number | undefined;
+
+foo; // error (expected)
+foo as any; // no error (false positive)
+<any>foo;  // no error (false positive)
+foo!;  // no error (false positive)
+```
+
+As observed, the expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
 
 * TSAsExpression
 * TSNonNullExpression
