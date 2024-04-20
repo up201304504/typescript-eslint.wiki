@@ -4,9 +4,9 @@ The issue is related to a bug that involves false negatives occurring when using
 
 **How the rule works?**
  
-The [**typescript-eslint/no-unused-expressions**](https://typescript-eslint.io/rules/no-unused-expressions/) rule in TypeScript ESLint extends the base [eslint/no-unused-expressions](https://eslint.org/docs/rules/no-unused-expressions) rule of Eslint and, in summary, it checks for unused expressions.
+The [**typescript-eslint/no-unused-expressions**](https://typescript-eslint.io/rules/no-unused-expressions/) rule in TypeScript ESLint extends the base [eslint/no-unused-expressions](https://eslint.org/docs/rules/no-unused-expressions) rule of Eslint and it basically checks for unused expressions in the source code.
 
-An expression is considered unused when **has no side effects**, meaning it **doesn't affect the program's state** or **produce any visible effects**. For instance:
+An expression is considered unused when **has no side effects**, meaning it **doesn't affect the program's state** or **produce any visible effects**. For instance, the rule is:
 
 * **Valid**: If an expression has side effects or if its result is used within the code, it won't trigger a warning.
 
@@ -25,7 +25,7 @@ foo as any; // no error (false positive)
 foo!;  // no error (false positive)
 ```
 
-The expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
+As observed, the expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html)
 
 * TSAsExpression
 * TSNonNullExpression
