@@ -98,11 +98,11 @@ The following activity diagram shows the design for the how the rule will work w
 
 Finally, since it is mandatory to update the documentation to be able to raise a PR, the following files were updated:
 
-* `sort-type-constituents.shot`
+* `sort-type-constituents.mdx`
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/c9e72ac2-b0bc-4dbb-9794-355c0498abef)
 
-* `sort-type-constituents.mdx`
+* `sort-type-constituents.shot`
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/93be660c-cffd-4a56-9bdc-41a377f33855)
 
