@@ -46,10 +46,12 @@ In other words, it happens because in case `data` is `null` or `undefined`, the 
 
 # Changes to source code files
 
-To address this bug the solution implied changing the `analyzeChain` function that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. With the suggested fix, in a chain that uses expressions such as `x !== null` when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, are not converted to optional chaining. By returning null when the conditions are met, the code breaks and maintains the original logic of the expression. 
+To address this bug the solution implied changing the `analyzeChain` function under the `packages/eslint-plugin/src/rules/prefer-optional-chain-utils/analyzeChain.ts` that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. With the suggested fix, in a chain that uses expressions such as `x !== null` when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, are not converted to optional chaining. By returning null when the conditions are met, the code breaks and maintains the original logic of the expression. 
+
+![source_code](https://github.com/up201304504/typescript-eslint/assets/145560260/a6e6f49a-f896-48a8-ae9b-1f5917531856)
+
 
 After applying the changes, when reproducing the code in the playground the rule behaved as expected: 
-
 
 
 # Submit the fix
