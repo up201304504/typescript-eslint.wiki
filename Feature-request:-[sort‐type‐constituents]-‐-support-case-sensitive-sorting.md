@@ -71,25 +71,25 @@ Considering the example described on the issue, the final result, after the impl
 
 ## Changes to the source code files
 
-**Implementation**:
+* **Implementation**:
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/2d0e851b-6e10-4ce3-ac2e-38ad60995129)
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/1d100809-eef5-4720-9be5-57547b18c4fa)
 
 
-tests:
+* **tests**:
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/76bf7848-46ce-4d0a-9434-c0443c23fcf3)
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/e464fe08-6621-4860-ae20-e6b3d1ecba6f)
 
 Finally, since it is mandatory to update the documentation to be able to raise a PR, the following files were updated:
 
-sort-type-constituents.shot
+* `sort-type-constituents.shot`
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/c9e72ac2-b0bc-4dbb-9794-355c0498abef)
 
-sort-type-constituents.mdx
+* `sort-type-constituents.mdx`
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/93be660c-cffd-4a56-9bdc-41a377f33855)
 
