@@ -48,6 +48,10 @@ As observed, the expressions `foo as any, <any>foo, and foo!` are not being used
 
 This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript does not need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
 
+# Design of the fix
+
+![image](https://github.com/up201304504/typescript-eslint/assets/145560260/a393fdc3-af8f-440b-a18c-90028d888f7a)
+
 # Changes to source code files
 
 To address this bug the solution implied to add support for the _TSAsExpression, TSNonNullExpression and TSTypeAssertion_ constructor in the rule source code under the class `packages/eslint-plugin/src/rules/no-unused-expressions.ts`:
