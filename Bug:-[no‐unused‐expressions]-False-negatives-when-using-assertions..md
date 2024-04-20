@@ -14,7 +14,7 @@ An expression is considered unused when **has no side effects**, meaning it **do
 
 **Decription of the bug reported**
 
-Considering the following repro-code that was test using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) ed using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) 
+Considering the following scenario that was reproduced using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) ed using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) with the following code snipet:
 
 ```
 declare const foo: number | undefined;
@@ -24,26 +24,27 @@ foo as any; // no error (false positive)
 <any>foo;  // no error (false positive)
 foo!;  // no error (false positive)
 ```
+And adding the rule the ESLint Config file:
+
+```
+module.exports = {
+  parser: "@typescript-eslint/parser",
+  rules: {
+    "@typescript-eslint/no-unused-expressions": "error",
+  },
+};
+```
+
+The following output was obtained:
 
 
-TODO: ADD 
-
-As observed, the expressions `foo as any, <any>foo, and foo!`  are not being used in the previous code and do not have side effects. However, an error was not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
+As observed, the expressions `foo as any, <any>foo, and foo!` are not being used in the previous code and do not have side effects. However, an error is not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
 
 * TSAsExpression
 * TSNonNullExpression
 * TSTypeAssertion
 
-```
-declare const foo: number | undefined;
-
-foo; // error (expected)
-foo as any; // no error (false positive)
-<any>foo;  // no error (false positive)
-foo!;  // no error (false positive)
-```
-
-This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript wouldn't need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
+This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript does not need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
 
 # Changes to source code files
 
