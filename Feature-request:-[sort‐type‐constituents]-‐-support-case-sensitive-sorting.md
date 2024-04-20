@@ -47,8 +47,8 @@ Cope snipet:
 
 **The new rule option**
 
-Introducing a new `caseSensitiveSorting` option offers the best solution to this issue, as it enables users to select between sorting case sensitively or case insensitively. The option should be set as **false** by default to comply with the original implementation. The user should be able to set this option to true, as it shows the following image:
-
+Introducing a new `caseSensitive` option offers the best solution to this issue, as it enables users to select between sorting case sensitively or case insensitively. The option should be set as **false** by default to comply with the original implementation. The user should be able to set this option to true, as it shows the following image:
+TODO: change image
 ![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/aa70c407-d169-45c1-a911-940e4ba2e970)
 
 Cope snipet of .eslintrc.cjs: 
@@ -59,7 +59,7 @@ Cope snipet of .eslintrc.cjs:
       "@typescript-eslint/sort-type-constituents":[
          "error",
          {
-            "caseSensitiveSorting":true
+            "caseSensitive":true
          }
       ]
    }
@@ -68,6 +68,19 @@ Cope snipet of .eslintrc.cjs:
 
 Considering the example described on the issue, the final result, after the implementation of the new option, should look like the following image:
 ![result_ok](https://github.com/up201304504/typescript-eslint/assets/145563295/663e843c-d11b-48b9-b692-6085984896c9)
+
+
+
+
+The following activity diagram shows how the rules currently works:
+
+![image](https://github.com/up201304504/typescript-eslint/assets/145563295/80b34dfa-9ad6-4404-aa60-b92306f23a1f)
+
+The following activity diagram shows the design for the how the rule will work with the new option:
+![image](https://github.com/up201304504/typescript-eslint/assets/145563295/67cf717d-a80d-47ab-8e48-38f709f0db9f)
+
+
+
 
 ## Changes to the source code files
 
