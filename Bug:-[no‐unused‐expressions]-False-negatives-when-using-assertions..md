@@ -50,7 +50,16 @@ This happens due to specifications of the TypeScript's language. These type of c
 
 # Design of the fix
 
-![image](https://github.com/up201304504/typescript-eslint/assets/145560260/a393fdc3-af8f-440b-a18c-90028d888f7a)
+The bug-fix implied analyzing the structure of the `no-unused-expressions.ts` and how it creates the rule.
+
+![class_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/527acc2f-e1d0-44b8-aa10-f6f09ab49f82)
+
+The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type:
+
+![before_fixing](https://github.com/up201304504/typescript-eslint/assets/145560260/4a5c495e-626d-417e-b660-cfe1cd34f612)
+
+With the fix, the expressionType checks four specified AST node types: TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertio
+![afer_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/3e84f695-5bab-418b-a6ea-3ed5fcf677bf)
 
 # Changes to source code files
 
