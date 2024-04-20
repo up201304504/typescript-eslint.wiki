@@ -48,14 +48,13 @@ This happens due to specifications of the TypeScript's language. These type of c
 
 # Changes to source code files
 
-To address this bug the solution implied to add support for the _TSAsExpression, TSNonNullExpression and TSTypeAssertion_ constructor in the rule source code under the class: 
+To address this bug the solution implied to add support for the _TSAsExpression, TSNonNullExpression and TSTypeAssertion_ constructor in the rule source code under the class `packages/eslint-plugin/src/rules/no-unused-expressions.ts`:
 
 ![source-code](https://github.com/up201304504/typescript-eslint/assets/145560260/63ce9619-0084-45a7-9676-700e16238da8)
 
-After applying the changes, when reproducing the code in the playground the rule behaved as expected, as demostr [playground](https://typescript-eslint.io/play/#ts=5.4.4&fileType=.ts&code=CYUwxgNghgTiAEYD2A7AzgF3gMyUgXPCgK4C2ARiDPAD7zEqjYCWKIwA3AFBe5IfxeeeFDQiUATwFcAPFEkA%2BPgMF8AhNKA&eslintrc=N4KABGBEBOCuA2BTAzpAXGUEKQAIBcBPABxQGNoBLY-AWhXkoDt8B6Jge1tidmUQAm9AB7FoKZJQ5NUGSImjQO0SODABfEOqA&tsconfig=&tokens=false)
+Before the bug-fix, the code checked if the expression type was `TSInstantiationExpression` and if so, it applied the ESLint rule to the inner expression of the instantiation. After the fix, the rule now correctly handles these assertion expressions, ensuring that they are properly checked for unused expressions, fixing the false negatives scenarios, as observed when reproducing the code in the playground:
 
 ![after-fix](https://github.com/up201304504/typescript-eslint/assets/145560260/0f1fe615-ab76-46b9-ae14-86b60f5c354b)
-
 
 # Submit the fix
 
