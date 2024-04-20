@@ -48,8 +48,8 @@ Cope snipet:
 **The new rule option**
 
 Introducing a new `caseSensitive` option offers the best solution to this issue, as it enables users to select between sorting case sensitively or case insensitively. The option should be set as **false** by default to comply with the original implementation. The user should be able to set this option to true, as it shows the following image:
-TODO: change image
-![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/aa70c407-d169-45c1-a911-940e4ba2e970)
+
+![new_rule](https://github.com/up201304504/typescript-eslint/assets/145563295/47137964-9480-4993-b2f5-045fbe44d4e1)
 
 Cope snipet of .eslintrc.cjs: 
 
