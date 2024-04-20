@@ -1,10 +1,10 @@
 # Issue Description and Requirements
 
-The issue reported is related to the replacement of traditional null checks with optional chaining (?.) during strict null equality check, which can lead to abd unexpected behaviour when using **fix** suggestion of the TypeScript's ESLint [prefer-optional-chain](https://typescript-eslint.io/rules/prefer-optional-chain/) rule. The issue details can be found [here - #7654](https://github.com/typescript-eslint/typescript-eslint/issues/7654). 
+The issue reported is related to a bug that leads to the replacement of traditional null checks with optional chaining (?.) during strict null equality check, which can lead to an unexpected behaviour when using the auto fix suggestion of the TypeScript's ESLint [prefer-optional-chain](https://typescript-eslint.io/rules/prefer-optional-chain/) rule. The issue details can be found [here - #7654](https://github.com/typescript-eslint/typescript-eslint/issues/7654). 
 
 **How the rule works?**
 
-The [**prefer-optional-chain rule**](https://typescript-eslint.io/rules/prefer-optional-chain/) in Typescript Eslint is used to enforce using concise optional chain expressions instead of chained logical ands, negated logical ors, or empty objects.
+The [**prefer-optional-chain rule**](https://typescript-eslint.io/rules/prefer-optional-chain/) is used to enforce using concise optional chain expressions instead of chained logical ands, negated logical ors, or empty objects.
 
 The rule works by analyzing TypeScript code and identifying instances with nested property access (using && and !== null or !== undefined). When the rule is enabled, it suggests replacing such patterns with optional chaining (?.) to simplify the code and make it more concise and readable. The rule can automatically fix code by replacing the identified patterns with optional chaining during the lint auto-fix feature.
 
@@ -46,7 +46,7 @@ In other words, it happens because in case `data` is `null` or `undefined`, the 
 
 # Changes to source code files
 
-To address this bug the solution implied to changes in the `analyzeChain` function that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. With the suggested fix, in a chain where expressions such as `x !== null`, ie, when the comparisonType of the next operand is **NotStrictEqualNull** and the precedent operand is a **Boolean**, are not converted to optional chaining. By returning null when the conditions are met, the code breaks and maintains the original logic of the expression. 
+To address this bug the solution implied changing the `analyzeChain` function that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. With the suggested fix, in a chain that uses expressions such as `x !== null` when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, are not converted to optional chaining. By returning null when the conditions are met, the code breaks and maintains the original logic of the expression. 
 
 After applying the changes, when reproducing the code in the playground the rule behaved as expected: 
 
@@ -54,4 +54,4 @@ After applying the changes, when reproducing the code in the playground the rule
 
 # Submit the fix
 
-A Pull Request was submitted on the project's Github and can be found [here - #8717](https://github.com/typescript-eslint/typescript-eslint/pull/8717). The Pull Request successfully merged and close and incorporated on release []();
+A Pull Request was submitted on the project's Github and can be found [here - #8717](https://github.com/typescript-eslint/typescript-eslint/pull/8717). The Pull Request successfully accepted by one of the mainteners and is open for more reviews as when dealing with this type of expressions can be tricky.
