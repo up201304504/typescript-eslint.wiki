@@ -37,6 +37,8 @@ module.exports = {
 
 The following output was obtained:
 
+![image](https://github.com/up201304504/typescript-eslint/assets/145563295/e0a2c5ee-aaa0-47a1-b642-2e8c369762c7)
+
 
 As observed, the expressions `foo as any, <any>foo, and foo!` are not being used in the previous code and do not have side effects. However, an error is not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
 
