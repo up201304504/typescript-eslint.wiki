@@ -56,14 +56,14 @@ The following diagram outlines the main activities that illustrate how the rule 
 
 ![activity_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/76f990c7-b944-4098-9554-525a2ad5c0c8)
 
-To address the bug, we needed to analyze further the `analyzeAndChainOperand` function. The following diagram outlines the main steps of the `analyzeAndChainOperand ` function:
+To address the bug, we had to analyze further the `analyzeAndChainOperand` function that is called inside the `analyzeChain` operation. The following diagram outlines the main steps of the `analyzeAndChainOperand ` function:
 
-TODO:
 
+
+![before_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/178ef7ad-86de-469b-b4ea-b2f40561a823)
 After the fix:
 
-TODO:
-
+![after_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/f0ad4e0e-212d-40b9-a25f-efbfaafe5606)
 
 # Changes to source code files
 
