@@ -74,7 +74,9 @@ With the suggested fix, in a chain that uses expressions such as `x !== null,  w
 ![source_code](https://github.com/up201304504/typescript-eslint/assets/145560260/a6e6f49a-f896-48a8-ae9b-1f5917531856)
 
 
-After applying the changes, when reproducing the code in the playground the rule behaved as expected: 
+After applying the changes, when reproducing the code in the playground the rule behaved as expected:
+
+TODOOOOO 
 
 # Submit the fix
 
