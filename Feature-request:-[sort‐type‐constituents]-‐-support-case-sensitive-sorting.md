@@ -1,6 +1,6 @@
 ## Issue Description and Requirements
 
-The issue is related to a feature request for  within TypeScript's ESLint [sort-type-constituents](https://typescript-eslint.io/rules/sort-type-constituents/) rule that is used to enforce tha elements within a type union or intersection are arranged in alphabetical order. The issue details can be found [here - 4602](https://github.com/typescript-eslint/typescript-eslint/issues/4602). 
+The issue is related to a feature request within the TypeScript's ESLint [sort-type-constituents](https://typescript-eslint.io/rules/sort-type-constituents/) rule that is used to enforce that elements within a type union or intersection are arranged in alphabetical order. The issue details can be found [here - 4602](https://github.com/typescript-eslint/typescript-eslint/issues/4602). 
 
 The current implementation of the sorting rule [sort-type-constituents](https://typescript-eslint.io/rules/sort-type-constituents/) lacks consistency with other sorting-related rules. To address this, a new feature is requested which introduces an additional option for case sensitive sorting. This new option aims to enhance the logic and usability of the sorting process, particularly in scenarios involving values composed of several words or case-sensitive languages like TypeScript.
 
