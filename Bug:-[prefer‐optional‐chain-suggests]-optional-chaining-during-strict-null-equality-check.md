@@ -14,6 +14,7 @@ Considering the following repro-code that was tested using [typescript/eslint - 
 
 
 ```
+
 interface Data {
   // Important: 0 is a valid value
   value: number | null;
@@ -22,7 +23,7 @@ interface Data {
 const data: Data | null = getData();
 
 // Checking both that `data` is truthy AND that `data.value` is not null (because 0 is valid)
-if (data && data.value !== null) {
+if (data?.value !== null) {
   console.log("Number: " + data.value);
 } else {
   console.log("Invalid data.");
@@ -31,23 +32,25 @@ if (data && data.value !== null) {
 function getData(): Data | null {
   return { value: 3 };
 }
+
+
 ```
 
 The following error is triggered and the auto-fix feature is enabled:
 
-![playgroung-code](https://github.com/up201304504/typescript-eslint/assets/145560260/35a1556e-6a54-4bdd-96e6-c8dbed52f405)
+![playground-error](https://github.com/up201304504/typescript-eslint/assets/145560260/bd8d4458-847c-4479-b321-8cc8beb9da93)
 
 However, when applying the the auto-fix feature provided by ESLint automatically, it introduces a bug as observed in the following screen-shot:
 
-![auto-fix](https://github.com/up201304504/typescript-eslint/assets/145560260/656761b8-ac8c-419e-b7ed-6eed8a9d137e)
+![bug](https://github.com/up201304504/typescript-eslint/assets/145560260/31548a71-93c9-4f7b-8bc3-35ec20858727)
 
-The problem arises because the rule suggests using optional chaining (?.) as a preference over traditional null checks (&&) during strictly null equalities. The current logic is checking both the truthiness of an object and the non-nullness of a property simultaneously, as `data` is `null` or `undefined`, the expression `data?.value` will evaluate to `undefined`, and trying to access `data.value` will throw an error.
+The problem arises because the rule suggests using optional chaining (?.) as a preference over traditional null checks (&&) during strictly null equalities. The logic is checking both the truthiness of an object and the non-nullness of a property simultaneously, as `data` is `null` or `undefined`, the expression `data?.value` will evaluate to `undefined`, and trying to access `data.value` will throw an error.
 
 # Design of the fix
 
 # Changes to source code files
 
-To address this bug the solution implied changing the `analyzeChain` function under the `packages/eslint-plugin/src/rules/prefer-optional-chain-utils/analyzeChain.ts` that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. The function is called within the rule's create method within the 'LogicalExpression[operator!="??"]' handler in `packages/eslint-plugin/src/rules/prefer-optional-chain.ts`
+To address this bug the solution implied changing the `analyzeChain` function under the `packages/eslint-plugin/src/rules/prefer-optional-chain-utils/analyzeChain.ts` that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. The function is called within the rule's create method within the 'LogicalExpression[operator!="??"' handler in `packages/eslint-plugin/src/rules/prefer-optional-chain.ts`
 
 With the suggested fix, in a chain that uses expressions such as `x !== null,  when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, will not be converted to optional chaining. By returning null when the conditions are met, the execution stops and maintains the original logic of the expression. 
 
