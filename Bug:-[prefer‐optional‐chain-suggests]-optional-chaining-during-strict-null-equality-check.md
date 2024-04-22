@@ -58,10 +58,8 @@ The following diagram outlines the main activities that illustrate how the rule 
 
 To address the bug, we had to analyze further the `analyzeAndChainOperand` function that is called inside the `analyzeChain` operation. The following diagram outlines the main steps of the `analyzeAndChainOperand ` function:
 
-
-
 ![before_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/178ef7ad-86de-469b-b4ea-b2f40561a823)
-After the fix:
+Before the fix, the diagram shows a path where the previous expression could be converted to optional chaining incorrectly. After the fix, if the current operand is a Boolean comparision and the next operand's comparisonType is **NotStrictEqualNull**, the function now takes a different path compared to the original flow:
 
 ![after_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/f0ad4e0e-212d-40b9-a25f-efbfaafe5606)
 
@@ -69,10 +67,9 @@ After the fix:
 
 To address this bug the solution implied changing the `analyzeChain` function under the `packages/eslint-plugin/src/rules/prefer-optional-chain-utils/analyzeChain.ts` that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. The function is called within the rule's create method within the 'LogicalExpression[operator!="??"' handler in `packages/eslint-plugin/src/rules/prefer-optional-chain.ts`
 
-With the suggested fix, in a chain that uses expressions such as `x !== null,  when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, will not be converted to optional chaining. By returning null when the conditions are met, the execution stops and maintains the original logic of the expression. 
+With the suggested fix, in a chain that uses expressions such as `x !== null,  when the comparisonType of the next operand of the chain is **NotStrictEqualNull** and the precedent operand is a **Boolean**, will not be converted to optional chaining. By returning **null** when the conditions are met, instead of proceeding with the analysis it preserves the original code.
 
 ![source_code](https://github.com/up201304504/typescript-eslint/assets/145560260/a6e6f49a-f896-48a8-ae9b-1f5917531856)
-
 
 After applying the changes, when reproducing the code in the playground the rule behaved as expected:
 
