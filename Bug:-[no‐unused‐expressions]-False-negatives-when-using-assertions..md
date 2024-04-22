@@ -54,7 +54,12 @@ The following activity diagram shows how the rule currently handles if an expres
 
 ![before_fixing](https://github.com/up201304504/typescript-eslint/assets/145560260/4a5c495e-626d-417e-b660-cfe1cd34f612)
 
-The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type, _TSInstantiationExpression_. With the fix, the expressionType checks four specified AST node types: _TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertion_:
+The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type, _TSInstantiationExpression_. With the fix, the expressionType checks four specified AST node types:
+
+* TSInstantiationExpression;
+* TSAsExpression; 
+* TSNonNullExpression;
+* TSTypeAssertion.
 
 ![afer_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/3e84f695-5bab-418b-a6ea-3ed5fcf677bf)
 
