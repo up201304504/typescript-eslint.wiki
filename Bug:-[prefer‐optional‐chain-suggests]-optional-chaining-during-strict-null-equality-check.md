@@ -1,12 +1,12 @@
 # Issue Description and Requirements
 
-The issue reported is related to a bug that leads to the replacement of traditional null checks with optional chaining (?.) during strict null equality check, which can lead to an unexpected behaviour when using the auto fix suggestion of the TypeScript's ESLint [prefer-optional-chain](https://typescript-eslint.io/rules/prefer-optional-chain/) rule. The issue details can be found [here - #7654](https://github.com/typescript-eslint/typescript-eslint/issues/7654). 
+The issue reported is related to a bug that leads to the replacement of traditional null checks with optional chaining (?.) during strict null equality check, which leads to an unexpected behaviour when using the auto fix suggestion of the TypeScript's ESLint [prefer-optional-chain](https://typescript-eslint.io/rules/prefer-optional-chain/) rule. The issue details can be found [here - #7654](https://github.com/typescript-eslint/typescript-eslint/issues/7654). 
 
-**How the rule works?**
+**How the rule works**
 
 The [**prefer-optional-chain rule**](https://typescript-eslint.io/rules/prefer-optional-chain/) is used to enforce using concise optional chain expressions instead of chained logical ands, negated logical ors, or empty objects.
 
-The rule works by analyzing TypeScript code and identifying instances with nested property access (using && and !== null or !== undefined). When the rule is enabled, it suggests replacing such patterns with optional chaining (?.) to simplify the code and make it more concise and readable. The rule can automatically fix code by replacing the identified patterns with optional chaining during the lint auto-fix feature.
+The rule works by analyzing TypeScript code and identifying instances with nested property access (using && and !== null or !== undefined). When the rule is enabled, it suggests replacing such patterns with optional chaining (?.) to simplify the code and make it more concise and readable. The eslint puglin can automatically fix code by replacing the identified patterns with optional chaining during the lint auto-fix feature.
 
 **Decription of the bug reported**
 
