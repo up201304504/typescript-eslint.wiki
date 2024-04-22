@@ -13,6 +13,7 @@ The expected result would be the same:
 `type T = "DeleteForever" | "DeletedAt";`
 
 However, in the current implementation, types are sorted alphabetically and case-insensitively and the result is:
+
 `type T = "DeletedAt" | "DeleteForever";`
 
 With the current implementation, the following image describes a case when...
