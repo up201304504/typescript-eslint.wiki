@@ -50,11 +50,12 @@ The bug-fix implied analyzing the structure of the `no-unused-expressions.ts` an
 
 ![class_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/527acc2f-e1d0-44b8-aa10-f6f09ab49f82)
 
-The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type, _TSInstantiationExpression_:
+The following activity diagram shows how the rule currently handles if an expression is valid or invalid:
 
 ![before_fixing](https://github.com/up201304504/typescript-eslint/assets/145560260/4a5c495e-626d-417e-b660-cfe1cd34f612)
 
-With the fix, the expressionType checks four specified AST node types: _TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertion_:
+The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type, _TSInstantiationExpression_. With the fix, the expressionType checks four specified AST node types: _TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertion_:
+
 ![afer_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/3e84f695-5bab-418b-a6ea-3ed5fcf677bf)
 
 # Changes to source code files
