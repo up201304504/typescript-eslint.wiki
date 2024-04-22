@@ -46,11 +46,11 @@ This happens due to specifications of the TypeScript's language. These type of c
 
 # Design of the fix
 
-The bug-fix implied analyzing the structure of the `no-unused-expressions.ts` and how the class creates the rule definition:
+The bug-fix implied to understand how the `no-unused-expressions.ts` rule is defined and implemented. This involves understanding how expressions are parsed and checked for usage. The following class diagram provides a visual overview of the classes involved and its dependencies, ensuring that the bug-fix don't inadvertently introduce new issues elsewhere in the project:
 
 ![class_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/527acc2f-e1d0-44b8-aa10-f6f09ab49f82)
 
-The following activity diagram shows how the rule currently handles if an expression is valid or invalid:
+To help illustrate the logic and conditions involved in determining whether an expression is considered used or unused, the following activity diagram shows how the rule currently works with a high level of abstraction:
 
 ![before_fixing](https://github.com/up201304504/typescript-eslint/assets/145560260/4a5c495e-626d-417e-b660-cfe1cd34f612)
 
