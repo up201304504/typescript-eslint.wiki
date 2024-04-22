@@ -14,7 +14,7 @@ An expression is considered unused when **has no side effects**, meaning it **do
 
 **Decription of the bug reported**
 
-Considering the following scenario that was reproduced using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.) with the following code snipet:
+Considering the following scenario that was reproduced using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.), with the following code snipet:
 
 ```
 declare const foo: number | undefined;
@@ -24,7 +24,7 @@ foo as any; // no error (false positive)
 <any>foo;  // no error (false positive)
 foo!;  // no error (false positive)
 ```
-And adding the rule the ESLint Config file:
+And enabling the rule in the ESLint Config file as follows:
 
 ```
 module.exports = {
@@ -40,25 +40,21 @@ The following output was obtained:
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/e0a2c5ee-aaa0-47a1-b642-2e8c369762c7)
 
 
-As observed, the expressions `foo as any, <any>foo, and foo!` are not being used in the previous code and do not have side effects. However, an error is not being triggered while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`, that are translated to the following [node base types](https://use-form.netlify.app/interfaces/_node_modules__babel_types_lib_index_d_.tsasexpression.html):
-
-* TSAsExpression
-* TSNonNullExpression
-* TSTypeAssertion
+As observed, the expressions `foo as any, <any>foo, and foo!` are not being used in the previous code and do not have side effects. However, an error is not being triggered for all the lines while enabling the no-unused-expressions rule. Basically, the problem arises because of the use assertions in TypeScript code, such as `as, <type>, or !`.
 
 This happens due to specifications of the TypeScript's language. These type of constructs are specific to TypeScript and are only relevant during TypeScript compilation. Therefore, ESLint rules in JavaScript does not need to consider these particular cases. However, when ESLint is used with TypeScript, it needs to properly handle these TypeScript-specific.
 
 # Design of the fix
 
-The bug-fix implied analyzing the structure of the `no-unused-expressions.ts` and how it creates the rule.
+The bug-fix implied analyzing the structure of the `no-unused-expressions.ts` and how the class creates the rule definition:
 
 ![class_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/527acc2f-e1d0-44b8-aa10-f6f09ab49f82)
 
-The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type:
+The difference in the following activity diagrams lies on the AST node types being compared. In the original code it only checks for one specific AST node type, _TSInstantiationExpression_:
 
 ![before_fixing](https://github.com/up201304504/typescript-eslint/assets/145560260/4a5c495e-626d-417e-b660-cfe1cd34f612)
 
-With the fix, the expressionType checks four specified AST node types: TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertio
+With the fix, the expressionType checks four specified AST node types: _TSInstantiationExpression, TSAsExpression, TSNonNullExpression, or TSTypeAssertion_:
 ![afer_fix](https://github.com/up201304504/typescript-eslint/assets/145560260/3e84f695-5bab-418b-a6ea-3ed5fcf677bf)
 
 # Changes to source code files
