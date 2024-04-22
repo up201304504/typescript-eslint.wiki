@@ -48,6 +48,23 @@ The problem arises because the rule suggests using optional chaining (?.) as a p
 
 # Design of the fix
 
+The current class diagram represents the rule class:
+
+![class_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/63b17b3b-1db7-4d22-91a1-aa29f0065406)
+
+The following diagram outlines the main activities that illustrate how the rule currently works:
+
+![activity_diagram](https://github.com/up201304504/typescript-eslint/assets/145560260/76f990c7-b944-4098-9554-525a2ad5c0c8)
+
+To address the bug, we needed to analyze further the `analyzeAndChainOperand` function. The following diagram outlines the main steps of the `analyzeAndChainOperand ` function:
+
+TODO:
+
+After the fix:
+
+TODO:
+
+
 # Changes to source code files
 
 To address this bug the solution implied changing the `analyzeChain` function under the `packages/eslint-plugin/src/rules/prefer-optional-chain-utils/analyzeChain.ts` that is responsible for analyzing logical expression chains and reporting violations of the prefer-optional-chain. The function is called within the rule's create method within the 'LogicalExpression[operator!="??"' handler in `packages/eslint-plugin/src/rules/prefer-optional-chain.ts`
