@@ -12,7 +12,7 @@ An expression is considered unused when **has no side effects**, meaning it **do
 
 * **Invalid**: If an expression is not used anywhere and doesn't have side effects, ESLint will trigger a warning.
 
-**Decription of the bug reported**
+**Description of the Bug Reported**
 
 Considering the following scenario that was reproduced using the [typescript/eslint - playground](https://typescript-eslint.io/play#ts=5.4.2&fileType=.tsx&code=LAKCA&eslintrc=N4KABGBEBOCuA2BTAzpAXGYBfEWg&tsconfig=N4KABGBEDGD2C2AHAlgGwKYCcDyiAuysAdgM6QBcYoEEkJemy0eAcgK6qoDCAFutAGsylBm3TgwAXxCSgA&tokens=false.), with the following code snipet:
 
