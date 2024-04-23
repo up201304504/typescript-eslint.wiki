@@ -80,4 +80,4 @@ After applying the changes, when reproducing the code in the playground the rule
 
 # Submit the fix
 
-A Pull Request was submitted on the project's Github and can be found [here - #8717](https://github.com/typescript-eslint/typescript-eslint/pull/8717). The Pull Request successfully accepted by one of maintainers and labeled with "1 approval" meaning that any maintainer can merge this when ready.
+A Pull Request was submitted on the project's Github and can be found [here - #8717](https://github.com/typescript-eslint/typescript-eslint/pull/8717). The Pull Request successfully accepted by one of maintainers and labeled with "1 approval" meaning that any maintainer can merge it when ready.
