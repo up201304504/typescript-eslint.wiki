@@ -40,7 +40,7 @@ Cope snipet:
 ```
 
 
-The following activity diagram shows how the rule works. There are currently two options available: checkIntersections (whether to check intersection types `&` and checkUnions (whether to check unions types `|`).
+The following activity diagram shows how the rule works. There are currently two options available: checkIntersections (whether to check intersection types `&`) and checkUnions (whether to check unions types `|`).
 
 ![image](https://github.com/up201304504/typescript-eslint/assets/145563295/80b34dfa-9ad6-4404-aa60-b92306f23a1f)
 
