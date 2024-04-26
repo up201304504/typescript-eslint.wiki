@@ -103,4 +103,4 @@ The following activity diagram shows the design for the how the rule should work
 
 ## Submit the Fix
 
-A pull request was submitted on the project's Github and can be found [here](https://github.com/typescript-eslint/typescript-eslint/pull/8760). The feedback received on the PR was positive. Despite there was a feature freeze to the stylistic rules that work for naming and sorting, the Pull Request was successfully accepted by one of maintainers and labeled with "1 approval", meaning that any maintainer can merge it when ready.
+A pull request was submitted on the project's Github and can be found [here](https://github.com/typescript-eslint/typescript-eslint/pull/8760). The feedback received on the PR was positive. Despite the feature freeze on the stylistic rules that work for naming and sorting, the Pull Request was successfully accepted by one of maintainers and labeled with "1 approval", meaning that any maintainer can merge it when ready.
