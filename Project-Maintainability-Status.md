@@ -1,8 +1,8 @@
 _Evaluated with a Likert-scale (1 to 5)_
 
-## Maintainability Status:
+## Maintainability Status
 
-### Quality level of knowledge artefacts:
+### Quality level of knowledge artefacts
 
 ### Documentation: 4
 
