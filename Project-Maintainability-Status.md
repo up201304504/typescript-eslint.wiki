@@ -28,11 +28,5 @@ _Evaluated with a Likert-scale (1 to 5)_
 
 **Explanation**: The community is very supportive.There are a lot of active contributors and rapid response times. Additionally, there is a Discord group that everyone can join and ask for any kind of help.
 
-### Continuous Integration: 5
-
-**Explanation**: The pipeline ...
-**Suggestion**:
-
-
 ## Cost/effort to add/fix features/faults:
-**Total**: 4
+### Total: 3
