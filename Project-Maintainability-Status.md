@@ -1,14 +1,14 @@
 _Likert-scale (1 to 5)_
 
-"Maintainability" Status:
-* Cost/effort to add/fix features/faults: 
-
+### Maintainability Status:
+## Cost/effort to add/fix features/faults: 4
 
 ## Quality level of knowledge artefacts:
 
 ### Documentation: 5
 
 **Explanation**: The documentation provides comprehensive coverage of the main functionalities, installation process, and development guidelines for new contributors. However, it misses some troubleshouting section that is compensated wiht an active community.
+
 **Suggestion**: Create a troubleshooting section in the website for new contributers.
 
 ### Code documentation: 2  
@@ -25,9 +25,9 @@ _Likert-scale (1 to 5)_
 
 ### Community support: 5
 
-Explanation: The community is very supportive.There are a lot of active contributors and rapid response times. Additionally, there is a Discord group that everyone can join and ask for any kind of help.
+**Explanation**: The community is very supportive.There are a lot of active contributors and rapid response times. Additionally, there is a Discord group that everyone can join and ask for any kind of help.
 
 ### Continuous Integration: 5
 
-Explanation: The pipeline ...
-Suggestion:
+**Explanation**: The pipeline ...
+**Suggestion**:
