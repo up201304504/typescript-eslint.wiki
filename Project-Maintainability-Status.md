@@ -6,7 +6,7 @@ _Evaluated with a Likert-scale (1 to 5)_
 
 ### Documentation: 4
 
-**Explanation**: The documentation provides comprehensive coverage of the main functionalities, installation process and development guidelines for new contributors. However, it misses some troubleshouting section that is compensated wiht an active community.
+**Explanation**: The documentation provides comprehensive coverage of the main functionalities, installation process and development guidelines for new contributors. However, it misses some troubleshouting section that is compensated with an active community.
 
 **Suggestion**: Create a troubleshooting section in the website for new contributers as we faced some problems while doing the set up and, additionally, some strange behaviours while running the tests, how to update the test snapshots when there are changes in the documentation as that was not well documented.
 
