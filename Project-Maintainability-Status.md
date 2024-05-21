@@ -1,7 +1,6 @@
 _Likert-scale (1 to 5)_
 
 ## Maintainability Status:
-### Cost/effort to add/fix features/faults: 4
 
 ### Quality level of knowledge artefacts:
 
@@ -31,3 +30,6 @@ _Likert-scale (1 to 5)_
 
 **Explanation**: The pipeline ...
 **Suggestion**:
+
+
+### Cost/effort to add/fix features/faults: 4
