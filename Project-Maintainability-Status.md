@@ -28,7 +28,7 @@ _Evaluated with a Likert-scale (1 to 5)_
 
 **Explanation**: The community is very supportive.There are a lot of active contributors and rapid response times. Additionally, there is a Discord group that everyone can join and ask for any kind of help.
 
-## Cost/effort to add/fix features/faults:
+## Cost/effort to add/fix features/faults
 ### Total: 3
 
 Adding or fixing features/faults is feasible. The issues are well documented, offering a comprehensive guide to replicate problems in case of bugs. However, understanding the business logic behind certain rules can be time-consuming. Furthermore, some rules introduce complex logic and involve extensive lines of code without any code documentation. Finally, the playground tool provided a effortless way to validate the rules developments/fixes, besides the development of unit tests.
