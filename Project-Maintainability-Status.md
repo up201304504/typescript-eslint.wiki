@@ -1,4 +1,4 @@
-_Likert-scale (1 to 5)_
+_Evaluated with a Likert-scale (1 to 5)_
 
 ## Maintainability Status:
 
