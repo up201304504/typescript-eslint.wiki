@@ -30,3 +30,5 @@ _Evaluated with a Likert-scale (1 to 5)_
 
 ## Cost/effort to add/fix features/faults:
 ### Total: 3
+
+Adding or fixing features/faults is feasible. The issues are well documented, offering a comprehensive guide to replicate problems in case of bugs. However, understanding the business logic behind certain rules can be time-consuming. Furthermore, some rules introduce complex logic and involve extensive lines of code without any code documentation. 
