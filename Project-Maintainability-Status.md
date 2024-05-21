@@ -32,4 +32,5 @@ _Likert-scale (1 to 5)_
 **Suggestion**:
 
 
-### Cost/effort to add/fix features/faults: 4
+## Cost/effort to add/fix features/faults:
+**Total**: 4
