@@ -4,7 +4,7 @@ _Likert-scale (1 to 5)_
 
 ### Quality level of knowledge artefacts:
 
-### Documentation: 5
+### Documentation: 4
 
 **Explanation**: The documentation provides comprehensive coverage of the main functionalities, installation process and development guidelines for new contributors. However, it misses some troubleshouting section that is compensated wiht an active community.
 
