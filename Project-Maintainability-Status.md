@@ -1,9 +1,9 @@
 _Likert-scale (1 to 5)_
 
-### Maintainability Status:
-## Cost/effort to add/fix features/faults: 4
+## Maintainability Status:
+### Cost/effort to add/fix features/faults: 4
 
-## Quality level of knowledge artefacts:
+### Quality level of knowledge artefacts:
 
 ### Documentation: 5
 
